@@ -1,0 +1,173 @@
+Name: litehtml
+Summary: Fast and lightweight HTML/CSS rendering engine
+Version: 0.10
+License: BSD-3-Clause
+URL: https://github.com/litehtml/litehtml
+SCM: https://github.com/litehtml/litehtml
+Sources:
+    - '%{url}/releases/download/v%{version}/%{name}-%{version}.tar.xz'
+    # '%{name}-%{version}.tar.xz'
+#Patches:
+#  - 'baz'
+#SetupOptions: -q -n %{name}-%{version}/upstream
+Macros:
+  # keep .a files:
+  # 'keepstatic;1'
+  - 'orgname;org.nephros.sailfish'
+  - 'appname;AppTemplate'
+  - 'pkgname;%{name}'
+  - 'servicebase;%{orgname}.%{appname}'
+  - 'desktopsrc;%SOURCE1'
+  - |
+    nothing;at all
+    %if %{with harbour}
+    %define _binary_payload w2.xzdio
+    %endif
+# For meson:
+# - '__meson_auto_features;disabled'
+# - |
+#   please;ignore this macro
+#   # add missing macros in case we want to use cmake_build/install
+#   %if 0%{?sailfishos_version} < 40600
+#   %if 0%{?sailfishos_version} <= 40000
+#   %define cmake_build %__cmake --build "."
+#   %define cmake_install %make_install
+#   %else
+#   %define cmake_build %__cmake --build "." -j8 --verbose
+#   %define cmake_install DESTDIR=%buildroot %__cmake --install .
+#   %endif
+#   %endif
+#   # disable in source build
+#   # SFOS defaults to in_source_build 1
+#   %undefine __cmake_in_source_build
+#
+Description: |
+    %{summary}.
+
+    %if 0%{?_chum}
+    Title: AppTemplate Application
+    Type: desktop-application
+    Type: console-application
+    Type: addon
+    Type: codec
+    Type: inputmethod
+    Type: firmware
+    DeveloperName: Peter G.
+    DeveloperLogin: nephros
+    PackagedBy: nephros
+    AIRating: H # Human written code, no AI use at all
+    AIRating: A # No AI-written code, AI used in other parts of the development process
+    AIRating: B # AI-assisted, all code human-reviewed and/or rewritten
+    AIRating: C # Some parts AI-coded
+    AIRating: V # Fully or almost fully vibe-coded
+    AIRating: X # Packager does not want to disclose
+    AINote: "No sepcific notes yet"
+    AINoteMD: %{url}/master/README_AI_USAGE.md
+    Categories:
+     - Utility
+     - Library
+    Custom:
+      Repo: %{url}
+    # GitHub:
+    PackageIcon: %{url}/master/icons/%{name}.svg
+    # Codeberg:
+    PackageIcon: %{url}/raw/branch/master/icons/svgs/%{name}.svg
+    Screenshots:
+     - %{url}/raw/metadata/screenshots/screenshot1.png
+     - %{url}/raw/metadata/screenshots/screenshot2.png
+     - %{url}/raw/metadata/screenshots/screenshot3.png
+    Links:
+      Homepage: %{url}
+      Help: %{url}/discussions
+      Bugtracker: %{url}/issues
+      Donation: https://openrepos.net/donate
+    %endif
+
+PkgBR:
+PkgConfigBR:
+  - cairo
+  - pango
+  - pangocairo
+  - libcurl
+Configure: cmake
+Builder: none
+ConfigOptions:
+  - -DLITEHTML_ENABLE_LINT=OFF
+  - -DLITEHTML_BUILD_CONTAINER_PANGO=ON
+  - -DLITEHTML_BUILD_CONTAINER_CAIRO=ON
+  - -DLITEHTML_BUILD_DRAW_BUFFER=ON
+  - -DLITEHTML_BUILD_WEBPAGE=ON
+  # -DLITEHTML_BUILD_RENDER2PNG=ON
+NoIconCache: true
+#Files:
+#  # '%license LICENSE'
+#  # '%license COPYING'
+#  - '%{_bindir}/*'
+#  - '%{_datadir}/applications/*.desktop'
+#  # '%{_datadir}/applications/%{name}.desktop'
+#  # '%{_datadir}/themes/sailfish-default/*/*/*.png'
+#  - '%{_datadir}/icons/*/*/apps/*'
+#  # '%{_datadir}/icons/*/*/apps/%{name}.png'
+#  # '%{_datadir}/icons/*/*/apps/%{name}.svg'
+#  - '%dir %{_datadir}/%{name}'
+#  - '%dir %{_datadir}/%{name}/translations'
+#  - '%{_datadir}/%{name}/translations/*.qm'
+#  - '%{_datadir}/%{name}/qml/'
+#  # '%{_datadir}/%{name}/python/'
+
+
+
+
+SubPackages:
+    - Name:  liblitehtml
+      Summary: Fast and lightweight HTML/CSS rendering engine
+      AutoDepend: false
+      AsWholeName: true
+      Files:
+        - '%{_libdir}/liblitehtml.so.*'
+
+    - Name:  libgumbo
+      AsWholeName: true
+      AutoDepend: false
+      Summary: HTML5 parsing algorithm written as a pure C99 library
+      Files:
+        - '%{_libdir}/libgumbo.so.*'
+
+
+    - Name:  devel
+      Summary: Development files for litehtml
+      AutoDepend: false
+      Requires:  liblitehtml = %{version}-%{release}
+      Files:
+        - '%dir %{_includedir}/litehtml'
+        - '%{_includedir}/litehtml/*'
+        - '%{_libdir}/cmake/litehtml/'
+        - '%{_libdir}/liblitehtml.so'
+
+    - Name:  gumbo-devel
+      Summary: Development files for gumbo
+      AsWholeName: true
+      AutoDepend: false
+      Requires:  libgumbo = %{version}-%{release}
+      Files:
+        - '%dir %{_includedir}/gumbo'
+        - '%{_includedir}/gumbo/*'
+        - '%{_libdir}/cmake/gumbo/'
+        - '%{_libdir}/libgumbo.so'
+
+    - Name:  container-pango
+      AutoDepend: false
+      Summary: ^^^
+
+    - Name:  container-cairo
+      AutoDepend: false
+      Summary: ^^^
+
+    - Name:  draw_buffer
+      AutoDepend: false
+      Summary: ^^^
+
+    - Name:  webpage
+      AutoDepend: false
+      Summary: ^^^
+
