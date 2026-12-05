@@ -189,7 +189,6 @@ export CXX="ccache g++"
 %files devel
 %dir %{_includedir}/litehtml
 %{_includedir}/litehtml/*
-%{_libdir}/cmake/litehtml/
 %{_libdir}/liblitehtml.so
 # >> files devel
 # << files devel
@@ -197,7 +196,6 @@ export CXX="ccache g++"
 %files -n gumbo-devel
 %dir %{_includedir}/gumbo
 %{_includedir}/gumbo/*
-%{_libdir}/cmake/gumbo/
 %{_libdir}/libgumbo.so
 # >> files gumbo-devel
 # << files gumbo-devel

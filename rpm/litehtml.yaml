@@ -145,7 +145,7 @@ SubPackages:
       Files:
         - '%dir %{_includedir}/litehtml'
         - '%{_includedir}/litehtml/*'
-        - '%{_libdir}/cmake/litehtml/'
+        # '%{_libdir}/cmake/litehtml/'
         - '%{_libdir}/liblitehtml.so'
 
     - Name:  gumbo-devel
@@ -157,7 +157,7 @@ SubPackages:
       Files:
         - '%dir %{_includedir}/gumbo'
         - '%{_includedir}/gumbo/*'
-        - '%{_libdir}/cmake/gumbo/'
+        # '%{_libdir}/cmake/gumbo/'
         - '%{_libdir}/libgumbo.so'
 
     - Name:  container-pango

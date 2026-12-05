@@ -48,6 +48,8 @@ add_library(${PROJECT_NAME} ${SOURCE_LITEHTML})
 set_target_properties(${PROJECT_NAME} PROPERTIES
     CXX_STANDARD 11
     C_STANDARD 99
+    VERSION 0.0.0
+    SOVERSION 0
 )
 
 # Export litehtml includes.
@@ -56,3 +58,14 @@ target_include_directories(${PROJECT_NAME} PUBLIC include)
 
 # Gumbo
 target_link_libraries(${PROJECT_NAME} PUBLIC gumbo)
+
+target_sources(${PROJECT_NAME} PUBLIC FILE_SET HEADERS FILES include/litehtml.h)
+
+include(GNUInstallDirs)
+install(TARGETS ${PROJECT_NAME}
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
+        PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
+        FILE_SET HEADERS
+          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
+        )
