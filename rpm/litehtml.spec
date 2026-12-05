@@ -18,7 +18,7 @@ Name:       litehtml
 %endif
 
 Summary:    Fast and lightweight HTML/CSS rendering engine
-Version:    0.10
+Version:    0.5
 Release:    1
 License:    BSD-3-Clause
 URL:        https://github.com/litehtml/litehtml
