@@ -84,11 +84,14 @@ Description: |
     %endif
 
 PkgBR:
+  - cmake
+  - ( clang or gcc-c++ )
 PkgConfigBR:
   - cairo
   - pango
   - pangocairo
   - libcurl
+  - fontconfig
 Configure: cmake
 Builder: none
 ConfigOptions:
@@ -137,7 +140,8 @@ SubPackages:
     - Name:  devel
       Summary: Development files for litehtml
       AutoDepend: false
-      Requires:  liblitehtml = %{version}-%{release}
+      Requires:
+        - liblitehtml = %{version}-%{release}
       Files:
         - '%dir %{_includedir}/litehtml'
         - '%{_includedir}/litehtml/*'
@@ -148,7 +152,8 @@ SubPackages:
       Summary: Development files for gumbo
       AsWholeName: true
       AutoDepend: false
-      Requires:  libgumbo = %{version}-%{release}
+      Requires:
+        - libgumbo = %{version}-%{release}
       Files:
         - '%dir %{_includedir}/gumbo'
         - '%{_includedir}/gumbo/*'
