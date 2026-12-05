@@ -28,6 +28,9 @@ BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(pangocairo)
 BuildRequires:  pkgconfig(libcurl)
+BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  cmake
+BuildRequires:  ( clang or gcc-c++ )
 
 %description
 %{summary}.
