@@ -149,10 +149,11 @@ export CXX="ccache g++"
 
 
 # >> build post
-%cmake_build --target litehtml_container_cairo
-%cmake_build --target litehtml_container_cairo
-%cmake_build --target litehtml_webpage
-%cmake_build --target litehtml_draw_buffer
+%cmake_build
+#%%cmake_build --target litehtml_container_cairo
+#%%cmake_build --target litehtml_container_cairo
+#%%cmake_build --target litehtml_webpage
+#%%cmake_build --target litehtml_draw_buffer
 # << build post
 
 %install
