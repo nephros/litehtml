@@ -59,13 +59,30 @@ target_include_directories(${PROJECT_NAME} PUBLIC include)
 # Gumbo
 target_link_libraries(${PROJECT_NAME} PUBLIC gumbo)
 
-target_sources(${PROJECT_NAME} PUBLIC FILE_SET HEADERS FILES include/litehtml.h)
+target_sources(${PROJECT_NAME} PUBLIC FILE_SET headers TYPE HEADERS
+                               BASE_DIRS include
+                               FILES include/litehtml.h
+                       )
+target_sources(${PROJECT_NAME} PUBLIC FILE_SET pheaders TYPE HEADERS
+                                BASE_DIRS src
+                                FILES
+                                src/html.h
+                                src/document.h
+                                src/html_tag.h
+                                src/stylesheet.h
+                                src/element.h
+                                src/html_tag.h
+                        )
 
 include(GNUInstallDirs)
 install(TARGETS ${PROJECT_NAME}
         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-        INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
-        PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
-        FILE_SET HEADERS
+)
+install(TARGETS ${PROJECT_NAME}
+        FILE_SET headers
           DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
-        )
+)
+install(TARGETS ${PROJECT_NAME}
+        FILE_SET pheaders
+          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
+)
