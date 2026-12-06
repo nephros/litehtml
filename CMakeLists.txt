@@ -66,14 +66,50 @@ target_sources(${PROJECT_NAME} PUBLIC FILE_SET headers TYPE HEADERS
 target_sources(${PROJECT_NAME} PUBLIC FILE_SET pheaders TYPE HEADERS
                                 BASE_DIRS src
                                 FILES
-                                src/html.h
+                                src/attributes.h
+                                src/background.h
+                                src/borders.h
+                                src/box.h
+                                src/context.h
+                                src/css_length.h
+                                src/css_margins.h
+                                src/css_offsets.h
+                                src/css_position.h
+                                src/css_selector.h
                                 src/document.h
-                                src/html_tag.h
-                                src/stylesheet.h
+                                src/el_anchor.h
+                                src/el_base.h
+                                src/el_before_after.h
+                                src/el_body.h
+                                src/el_break.h
+                                src/el_cdata.h
+                                src/el_comment.h
+                                src/el_div.h
                                 src/element.h
+                                src/el_font.h
+                                src/el_image.h
+                                src/el_link.h
+                                src/el_para.h
+                                src/el_script.h
+                                src/el_space.h
+                                src/el_style.h
+                                src/el_table.h
+                                src/el_td.h
+                                src/el_text.h
+                                src/el_title.h
+                                src/el_tr.h
+                                src/html.h
                                 src/html_tag.h
-                                src/os-types.h
-                        )
+                                src/iterators.h
+                                src/media_query.h
+                                src/os_types.h
+                                src/style.h
+                                src/stylesheet.h
+                                src/table.h
+                                src/types.h
+                                src/utf8_strings.h
+                                src/web_color.h
+)
 
 include(GNUInstallDirs)
 install(TARGETS ${PROJECT_NAME}
