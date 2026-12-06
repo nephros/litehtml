@@ -72,6 +72,7 @@ target_sources(${PROJECT_NAME} PUBLIC FILE_SET pheaders TYPE HEADERS
                                 src/stylesheet.h
                                 src/element.h
                                 src/html_tag.h
+                                src/os-types.h
                         )
 
 include(GNUInstallDirs)
