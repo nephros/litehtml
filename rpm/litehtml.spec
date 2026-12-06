@@ -178,6 +178,7 @@ export CXX="ccache g++"
 
 %files -n liblitehtml
 %{_libdir}/liblitehtml.so.*
+%{_datadir}/%{name}/include/master.css
 # >> files liblitehtml
 # << files liblitehtml
 

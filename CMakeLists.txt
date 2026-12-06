@@ -62,7 +62,7 @@ target_link_libraries(${PROJECT_NAME} PUBLIC gumbo)
 target_sources(${PROJECT_NAME} PUBLIC FILE_SET headers TYPE HEADERS
                                BASE_DIRS include
                                FILES include/litehtml.h
-                       )
+                               )
 target_sources(${PROJECT_NAME} PUBLIC FILE_SET pheaders TYPE HEADERS
                                 BASE_DIRS src
                                 FILES
@@ -123,3 +123,7 @@ install(TARGETS ${PROJECT_NAME}
         FILE_SET pheaders
           DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}
 )
+install(FILES FILES include/master.css
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/include
+)
+
