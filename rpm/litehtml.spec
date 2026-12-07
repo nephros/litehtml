@@ -20,7 +20,7 @@ Name:       litehtml
 Summary:    Fast and lightweight HTML/CSS rendering engine
 Version:    0.5
 Release:    1
-License:    BSD-3-Clause
+License:    BSD-3-Clause and ASL 2.0
 URL:        https://github.com/litehtml/litehtml
 Source0:    %{url}/releases/download/v%{version}/%{name}-%{version}.tar.xz
 Source100:  litehtml.yaml
@@ -77,6 +77,7 @@ Links:
 
 %package -n liblitehtml
 Summary:    Fast and lightweight HTML/CSS rendering engine
+License:    BSD-3-Clause
 Requires(post): /sbin/ldconfig
 Requires(postun): /sbin/ldconfig
 
@@ -85,6 +86,7 @@ Requires(postun): /sbin/ldconfig
 
 %package -n libgumbo
 Summary:    HTML5 parsing algorithm written as a pure C99 library
+License:    ASL 2.0
 Requires(post): /sbin/ldconfig
 Requires(postun): /sbin/ldconfig
 
@@ -93,6 +95,7 @@ Requires(postun): /sbin/ldconfig
 
 %package devel
 Summary:    Development files for litehtml
+License:    BSD-3-Clause
 Requires:   liblitehtml = %{version}-%{release}
 
 %description devel
@@ -100,6 +103,7 @@ Requires:   liblitehtml = %{version}-%{release}
 
 %package -n gumbo-devel
 Summary:    Development files for gumbo
+License:    ASL 2.0
 Requires:   libgumbo = %{version}-%{release}
 
 %description -n gumbo-devel
