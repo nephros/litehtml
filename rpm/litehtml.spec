@@ -97,6 +97,7 @@ Requires(postun): /sbin/ldconfig
 Summary:    Development files for litehtml
 License:    BSD-3-Clause
 Requires:   liblitehtml = %{version}-%{release}
+Requires:   gumbo-devel = %{version}-%{release}
 
 %description devel
 %{summary}.

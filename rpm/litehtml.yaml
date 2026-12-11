@@ -145,6 +145,7 @@ SubPackages:
       License: BSD-3-Clause
       Requires:
         - liblitehtml = %{version}-%{release}
+        - gumbo-devel = %{version}-%{release}
       Files:
         - '%dir %{_includedir}/litehtml'
         - '%{_includedir}/litehtml/*'
